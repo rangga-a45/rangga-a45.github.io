@@ -1,1 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maaf, Dari Hati</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090d18;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #263b5c66, transparent 45%),
+        radial-gradient(circle at 80% 80%, #55304b55, transparent 45%),
+        #090d18;
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffff88, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffffff66, transparent),
+        radial-gradient(2px 2px at 40% 80%, #ffffff66, transparent),
+        radial-gradient(2px 2px at 90% 60%, #ffffff88, transparent);
+    background-size: 250px 250px;
+    animation: stars 15s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100px); }
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    min-height: 480px;
+    padding: 40px 25px 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 60px #00000055;
+
+    overflow: hidden;
+}
+
+.slide {
+    width: 100%;
+    display: none;
+    text-align: center;
+    animation: fadeIn .8s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.icon {
+    font-size: 45px;
+    margin-bottom: 22px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+h1 {
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: #f5d9e4;
+}
+
+p {
+    font-size: clamp(13px, 3.8vw, 15px);
+    line-height: 1.9;
+    color: #d2d6e0;
+    margin-bottom: 28px;
+    overflow-wrap: break-word;
+}
+
+button {
+    display: inline-block;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+
+    background: linear-gradient(120deg, #d88da9, #a77bba);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #d88da955;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.progress {
+    position: absolute;
+    bottom: 22px;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: #ffffff22;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #e7a4bf;
+    transition: width .6s ease;
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #858da0;
+    margin-top: 18px;
+}
+
+/* Tampilan HP kecil */
+@media (max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 30px 18px 50px;
+        min-height: 420px;
+    }
+
+    .icon {
+        font-size: 38px;
+    }
+
+    p {
+        line-height: 1.75;
+    }
+
+    button {
+        padding: 12px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars"></div>
+
+<div class="container">
+
+    <div class="slide active">
+        <div class="icon">💌</div>
+        <h1>Ada Sesuatu...</h1>
+        <p>
+            Ada beberapa hal yang selama ini ingin aku sampaikan.
+            Mungkin ini sederhana, tetapi aku ingin kamu membacanya
+            sampai selesai.
+        </p>
+        <button onclick="nextSlide()">Baca ya</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">🥀</div>
+        <h1>Aku Sadar...</h1>
+        <p>
+            Aku sadar selama ini aku sudah melakukan banyak kesalahan.
+            Aku terlalu sering meragukanmu, tidak percaya dengan apa
+            yang kamu katakan, bahkan terkadang membuatmu harus
+            menjelaskan sesuatu yang sebenarnya tidak perlu kamu jelaskan.
+        </p>
+        <button onclick="nextSlide()">Lanjutkan</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">😔</div>
+        <h1>Aku Salah...</h1>
+        <p>
+            Aku sering menyudutkanmu seolah-olah kamu selalu salah.
+            Aku juga terlalu mudah menuduh tanpa mencoba memahami
+            keadaan dari sudut pandangmu.
+            Padahal, seharusnya aku mendengarkanmu terlebih dahulu,
+            bukan langsung mengambil kesimpulan sendiri.
+        </p>
+        <button onclick="nextSlide()">Lanjutkan</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">🤍</div>
+        <h1>Kamu Tidak Seharusnya...</h1>
+        <p>
+            Kamu tidak seharusnya terus-menerus berada dalam posisi
+            membela diri hanya karena ketakutanku sendiri.
+            Aku sadar, sikapku mungkin membuatmu merasa tidak dihargai,
+            tidak dipercaya, bahkan merasa lelah menghadapi sikapku.
+            Dan untuk itu, aku benar-benar menyesal.
+        </p>
+        <button onclick="nextSlide()">Lanjutkan</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">🫂</div>
+        <h1>Aku Ingin Berubah</h1>
+        <p>
+            Aku tidak ingin hanya meminta maaf lalu mengulangi
+            kesalahan yang sama.
+            Aku ingin belajar mengendalikan pikiranku,
+            mengurangi prasangka, lebih banyak mendengarkan,
+            dan belajar mempercayaimu tanpa selalu membiarkan
+            rasa takut menguasai diriku.
+        </p>
+        <button onclick="nextSlide()">Lanjutkan</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">🌷</div>
+        <h1>Maafkan Aku...</h1>
+        <p>
+            Maaf karena aku tidak bisa memberikan rasa percaya
+            yang seharusnya kamu dapatkan.
+            Maaf karena sering menuduhmu dan membuatmu merasa
+            seolah-olah harus selalu membuktikan bahwa kamu tidak salah.
+
+            Aku tahu kata maaf tidak langsung menghapus semuanya.
+        </p>
+        <button onclick="nextSlide()">Masih ada satu hal...</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">❤️‍🩹</div>
+        <h1>Terima Kasih</h1>
+        <p>
+            Terima kasih karena sudah berusaha menghadapi sikapku
+            selama ini.
+
+            Aku tidak akan memaksamu untuk langsung memaafkanku
+            atau melupakan semuanya begitu saja.
+
+            Aku hanya berharap masih ada kesempatan bagiku
+            untuk memperbaiki kesalahan dan membuktikan bahwa
+            aku bisa menjadi lebih baik.
+        </p>
+        <button onclick="nextSlide()">Selesai</button>
+    </div>
+
+    <div class="slide">
+        <div class="icon">🤍</div>
+        <h1>Dari Aku...</h1>
+        <p>
+            Sekali lagi, maafkan aku.
+
+            Aku tidak ingin kehilangan kepercayaanmu hanya karena
+            aku terlalu sibuk dengan prasangka dan pikiranku sendiri.
+
+            Aku akan belajar bahwa menghargai seseorang juga berarti
+            belajar untuk percaya.
+
+            <br><br>
+            <strong style="color:#f0b4cd">
+                Maaf untuk semuanya. ❤️
+            </strong>
+        </p>
+
+        <div class="small">
+            Dibuat dengan tulus, dari seseorang yang ingin memperbaiki diri.
+        </div>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const bar = document.getElementById('bar');
+
+let current = 0;
+
+function updateProgress() {
+    bar.style.width =
+        ((current + 1) / slides.length * 100) + '%';
+}
+
+function nextSlide() {
+
+    if (current >= slides.length - 1) {
+        return;
+    }
+
+    slides[current].classList.remove('active');
+
+    current++;
+
+    slides[current].classList.add('active');
+
+    updateProgress();
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
